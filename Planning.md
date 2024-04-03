@@ -1,5 +1,7 @@
 # High-level plan
 
+## State
+
 * Each high-level entity is the act of including a particular dependency.
   * This is as distinct from the dependency itself, because we want to report on risks associated with _how_ the dependency has been included. For example, an unsafe pin, not including hashes in `requirements.txt`, etc.
 * Boomgate initially determines the overall state (i.e., goes through all dependency inclusions, pulls from remote APIs, etc).
@@ -89,6 +91,13 @@ requirements.txt:
         pre_release_segment: null
         # ...
 ```
+
+### Standardisation
+We'll need to strike some sort of balance between having a unified interface (thus allowing multi-ecosystem projects to define a common set of policies), vs the reality that each ecosystem has different functionality/mechanics, and it's almost certain that someone will want to create a policy pertaining to some unique aspect of a particular ecosystem.
+
+Off the top of my head, an idea might be to have a common interface that attempts to standardise rules across different ecosystems, + the ability to write a policy based on a more 1:1 representation of an ecosystem's unique nature. 
+
+As an MVP, perhaps we don't need a common interface. That could be built in once we build a better understanding of the differences between different ecosystems.
 
 ## Policies
 Ignoring longitudinal / delta tracking momentarily, an individual policy would essentially be a path to some sort of property, and a condition.
