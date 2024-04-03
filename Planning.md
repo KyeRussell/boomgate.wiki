@@ -95,7 +95,7 @@ Ignoring longitudinal / delta tracking momentarily, an individual policy would e
 
 For example:
 ```yaml
-- name: Author email domain must be registered.
+- name: Author email domain must be registered
   rule:
     - inclusion: "*"
       path: "**.author.email.domain.is_registered"
