@@ -2,7 +2,7 @@
 
 ## State
 
-* Each high-level entity is the act of including a particular dependency.
+* Each topmost-level entity (aside from the project as a whole) is the act of including a particular dependency.
   * This is as distinct from the dependency itself, because we want to report on risks associated with _how_ the dependency has been included. For example, an unsafe pin, not including hashes in `requirements.txt`, etc.
 * Boomgate initially determines the overall state (i.e., goes through all dependency inclusions, pulls from remote APIs, etc).
   * What is pulled, precisely, could perhaps depend on the policy. We don't need to pull what we don't need (e.g. policy does not need anything from a project's VCS, so we don't pull it).
